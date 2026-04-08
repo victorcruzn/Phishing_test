@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Treinamento de Segurança - Phishing</title>
+
+<style>
+body {
+  font-family: Arial;
+  background:#0f172a;
+  color:white;
+  margin:0;
+}
+
+.container {
+  max-width:900px;
+  margin:auto;
+  padding:20px;
+}
+
+.section {
+  background:#1e293b;
+  padding:20px;
+  border-radius:12px;
+  margin-top:20px;
+}
+
+h2 {
+  margin-top:0;
+}
+
+button {
+  padding:10px;
+  margin-top:10px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.primary { background:#3b82f6; color:white; }
+.safe { background:#22c55e; color:white; }
+.danger { background:#ef4444; color:white; }
+
+.hidden { display:none; }
+
+.alert {
+  background:#7f1d1d;
+  padding:10px;
+  border-radius:8px;
+  margin-top:10px;
+}
+
+.good { color:#22c55e; }
+.bad { color:#ef4444; }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🔐 Treinamento de Segurança - Phishing</h1>
+
+<!-- INTRO -->
+<div class="section">
+
+<h2>📌 O que é Phishing?</h2>
+
+<p>
+Phishing é um tipo de ataque onde criminosos tentam enganar você para roubar informações como senhas, dados pessoais ou acesso a sistemas da empresa.
+</p>
+
+<p>
+Eles se passam por empresas confiáveis (Microsoft, bancos, RH, etc.) e usam mensagens urgentes para fazer você agir sem pensar.
+</p>
+
+<h2>🎯 Para que utilizam?</h2>
+
+<ul>
+<li>Roubar acesso a sistemas da empresa</li>
+<li>Capturar senhas e e-mails</li>
+<li>Realizar fraudes financeiras</li>
+<li>Acessar dados confidenciais</li>
+</ul>
+
+<h2>⚠️ Como funciona na prática?</h2>
+
+<ul>
+<li>Você recebe um e-mail ou mensagem</li>
+<li>O conteúdo parece urgente ou importante</li>
+<li>Existe um link ou botão</li>
+<li>Ao clicar, você pode entregar seus dados</li>
+</ul>
+
+<div class="alert">
+Um único clique pode permitir acesso indevido à sua conta e à empresa.
+</div>
+
+<button class="primary" onclick="startTest()">Iniciar simulação</button>
+
+</div>
+
+<!-- SIMULAÇÃO -->
+<div id="test" class="section hidden">
+
+<h2>🎮 Simulação prática</h2>
+
+<div id="scenario"></div>
+
+<div id="feedback" class="hidden"></div>
+
+</div>
+
+<!-- RESULTADO -->
+<div id="result" class="section hidden"></div>
+
+</div>
+
+<script>
+
+let step = 0;
+let score = 0;
+
+const scenarios = [
+{
+title:"📧 Microsoft",
+text:"Sua conta será bloqueada. Clique para validar.",
+link:"http://micros0ft-alert.com",
+risk:"Domínio falso + urgência"
+},
+{
+title:"🏦 Banco",
+text:"Compra suspeita detectada.",
+link:"http://banco-alerta.com",
+risk:"Pressão emocional"
+}
+];
+
+function startTest(){
+document.querySelector(".section").style.display="none";
+document.getElementById("test").classList.remove("hidden");
+render();
+}
+
+function render(){
+
+const s = scenarios[step];
+
+document.getElementById("scenario").innerHTML = `
+<h3>${s.title}</h3>
+<p>${s.text}</p>
+<p style="color:#3b82f6">${s.link}</p>
+
+<button class="danger" onclick="answer(true)">Cliquei</button>
+<button class="safe" onclick="answer(false)">Desconfiei</button>
+`;
+
+}
+
+function answer(clicked){
+
+const fb = document.getElementById("feedback");
+fb.classList.remove("hidden");
+
+const s = scenarios[step];
+
+if(clicked){
+score -= 10;
+
+fb.innerHTML = `
+<p class="bad">❌ Você caiu no phishing</p>
+<p><b>Risco:</b> ${s.risk}</p>
+`;
+} else {
+score += 10;
+
+fb.innerHTML = `
+<p class="good">✔ Você identificou corretamente</p>
+`;
+}
+
+step++;
+
+if(step < scenarios.length){
+setTimeout(()=>{
+fb.classList.add("hidden");
+render();
+},2000);
+} else {
+finish();
+}
+
+}
+
+function finish(){
+
+document.getElementById("test").classList.add("hidden");
+
+document.getElementById("result").classList.remove("hidden");
+
+let level = "";
+
+if(score <= 0) level = "🔴 Atenção: alto risco";
+else level = "🟢 Bom nível de atenção";
+
+document.getElementById("result").innerHTML = `
+<h2>Resultado final</h2>
+<p>${level}</p>
+
+<h3>📌 Lembre-se:</h3>
+<ul>
+<li>Nunca clique em links suspeitos</li>
+<li>Verifique sempre o remetente</li>
+<li>Em dúvida, fale com o TI</li>
+</ul>
+`;
+
+}
+
+</script>
+
+</body>
+</html>
